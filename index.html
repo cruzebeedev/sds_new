@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Singh Driving School, Mohali | Govt. Registered</title>
+<meta name="description" content="Government registered driving school near Chawla Chowk, Phase 7, Mohali. Call 098721 86831.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--road:#25282d;--yellow:#f5b700;--red:#c8102e;--bg:#fff;--soft:#eef1f4;--ink:#25282d;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#17191d;--soft:#22252b;--ink:#eef1f4}}
+*{box-sizing:border-box;margin:0}
+body{font:18px/1.6 Barlow,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3,.name{font-family:'Barlow Condensed','Arial Narrow',sans-serif;line-height:1.1}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+header{background:var(--road);color:#fff;padding-bottom:56px}
+.top{display:flex;justify-content:space-between;gap:12px;padding-top:20px;padding-bottom:40px;flex-wrap:wrap}
+.name{font-size:1.5rem}
+.hero{display:flex;align-items:center;gap:40px;justify-content:space-between}
+h1{font-size:clamp(2.6rem,7vw,4.5rem);margin-bottom:16px}
+.plate{flex:none;width:210px;height:210px;background:#fff;color:var(--red);border-radius:12px;display:grid;place-items:center;font:700 180px/1 'Barlow Condensed',Arial,sans-serif;transform:rotate(4deg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{padding:12px 22px;border-radius:6px;border:2px solid var(--yellow);color:inherit;text-decoration:none;font-weight:600}
+.btn.main{background:var(--yellow);color:#25282d}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.rating{margin-top:20px}.stars{color:var(--yellow)}
+.lane{height:10px;background:repeating-linear-gradient(90deg,var(--yellow) 0 48px,var(--road) 48px 80px)}
+section{padding:56px 0}
+section.alt{background:var(--soft)}
+h2{font-size:2.2rem;margin-bottom:24px}
+.grid{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+h3{font-size:1.4rem;margin-bottom:6px}
+blockquote{border-left:5px solid var(--yellow);padding-left:16px}
+cite{display:block;margin-top:8px;font-style:normal;font-weight:600}
+footer{background:var(--road);color:#fff;padding:24px 0;text-align:center}
+[hidden]{display:none!important}
+@media(max-width:700px){.plate{display:none}}
+</style>
+</head>
+<body>
+<!-- To change text, edit content.js, not this file -->
+<header>
+  <div class="wrap top"><span class="name" data-text="schoolName"></span><span data-text="badge"></span></div>
+  <div class="wrap hero">
+    <div>
+      <h1 data-text="headline"></h1>
+      <p data-text="intro"></p>
+      <div class="btns">
+        <a class="btn main" id="call" data-text="callButton"></a>
+        <a class="btn" id="wa" data-text="whatsappButton"></a>
+      </div>
+      <p class="rating"><span class="stars">★★★★★</span> <b data-text="rating"></b> from <span data-text="reviewCount"></span> Google reviews</p>
+    </div>
+    <div class="plate" aria-hidden="true">L</div>
+  </div>
+</header>
+<div class="lane"></div>
+<main>
+  <section><div class="wrap"><h2 data-text="whyTitle"></h2><div class="grid" id="reasons"></div></div></section>
+  <section id="courseSection"><div class="wrap"><h2 data-text="coursesTitle"></h2><div class="grid" id="courses"></div></div></section>
+  <section class="alt"><div class="wrap"><h2 data-text="reviewsTitle"></h2><div class="grid" id="reviews"></div></div></section>
+  <section><div class="wrap">
+    <h2 data-text="visitTitle"></h2>
+    <p data-text="address"></p>
+    <p><span data-text="hours"></span>. Phone: <span data-text="phoneDisplay"></span></p>
+    <div class="btns"><a class="btn main" id="map" target="_blank" rel="noopener" data-text="directionsButton"></a></div>
+  </div></section>
+</main>
+<footer data-text="schoolName"></footer>
+
+<script src="content.js"></script>
+<script>
+if (typeof CONTENT === "undefined") {
+  document.body.innerHTML = '<p style="padding:24px">There is a typing mistake in content.js. Check for a missing quote or comma, or undo your last change.</p>';
+} else {
+  const $ = id => document.getElementById(id);
+  document.querySelectorAll("[data-text]").forEach(el => el.textContent = CONTENT[el.dataset.text] || "");
+  const add = (parent, tag, text) => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  };
+  ["reasons", "courses"].forEach(key => (CONTENT[key] || []).forEach(item => {
+    const box = add($(key), "div", "");
+    add(box, "h3", item.title);
+    add(box, "p", item.text);
+  }));
+  (CONTENT.reviews || []).forEach(r => {
+    const q = add($("reviews"), "blockquote", "");
+    add(q, "p", r.text);
+    add(q, "cite", r.name);
+  });
+  $("courseSection").hidden = !(CONTENT.courses || []).length;
+  $("call").href = "tel:" + CONTENT.phoneDial;
+  $("wa").href = "https://wa.me/" + CONTENT.whatsapp;
+  $("wa").hidden = !CONTENT.whatsapp;
+  $("map").href = CONTENT.mapLink;
+}
+</script>
+</body>
+</html>
