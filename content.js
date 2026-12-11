@@ -12,7 +12,7 @@ const CONTENT = {
   headline: "Learn to drive with confidence in Mohali",
   intro: "10+ years of teaching new drivers near Chawla Chowk, Phase 7.",
 
-  hours: "Closes 9 PM",
+  hours: "Closes 7 PM",
   phoneDisplay: "098721 86831",
   phoneDial: "+919872186831",     // used by the Call button
   whatsapp: "919872186831",       // leave as "" to hide WhatsApp
